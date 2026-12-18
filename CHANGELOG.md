@@ -153,6 +153,8 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- `TimeSeriesSplitter` rejects invalid `n_splits` and `test_size` values at
+  construction with an error naming the argument (#164).
 - Workspace and governed model cards distinguish input columns, the time column
   used for ordering and the number of features after encoding (#147).
 - Governed model cards label development validation separately and show the
