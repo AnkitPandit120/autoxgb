@@ -157,6 +157,9 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- `DriftDetector` flags a feature whose values all become missing, lists it under
+  `empty_features`, and reports baseline and current missing-value rates for
+  compared features (#208).
 - `PerformanceMonitor._check_degradation` scales the change by `abs(baseline)`, so a
   negative `r2` baseline no longer flips the verdict and a zero baseline no longer raises
   `ZeroDivisionError`; non-numeric metric entries are skipped (#204).
