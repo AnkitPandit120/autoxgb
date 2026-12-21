@@ -187,6 +187,7 @@ package and the command stay `autoxgb`.
 - ModelEvaluator omits MAPE when an actual value is 0 instead of reporting a huge number (#295).
 - AutoLagSelector never returns a lag of the series length or more on short series, and checks every selected lag is a positive integer (#161).
 - ModelEvaluator accepts string class labels (#298).
+- HolidayCalendar.generate_features accepts a pandas PeriodIndex and uses the start of each period (#354).
 
 - DatasetDiagnostics keeps the sign of target correlations (#296).
 - CI workflows pin third-party actions to immutable commit SHAs and add an
