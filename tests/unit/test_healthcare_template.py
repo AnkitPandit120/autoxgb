@@ -41,3 +41,20 @@ def test_bmi_category_agrees_with_obesity_flags_on_every_boundary():
     is_obese_class = out["bmi_category"].astype(str).str.startswith("obese_")
     assert (is_obese_class == (out["obesity"] == 1)).all()
     assert ((out["bmi_category"] == "obese_3") == (out["morbid_obesity"] == 1)).all()
+
+
+def test_comorbidity_categories_include_zero_and_preserve_thresholds():
+    scores = [0.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, -1.0, None]
+    out = HealthcareTemplate().engineer_features(pd.DataFrame({"comorbidity_score": scores}))
+    categories = out["cci_category"]
+
+    assert categories.iloc[:7].tolist() == [
+        "low",
+        "low",
+        "moderate",
+        "moderate",
+        "high",
+        "high",
+        "very_high",
+    ]
+    assert categories.iloc[7:].isna().all()

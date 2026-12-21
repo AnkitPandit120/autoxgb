@@ -170,6 +170,7 @@ package and the command stay `autoxgb`.
 - SuggestionsEngine.analyze no longer crashes on DataFrames with integer or other non-string column names (#324).
 - ModelRegistry.generate_report prints non-numeric metric values such as None as text instead of crashing (#331).
 - The healthcare template assigns BMI values on the WHO cut points (18.5, 25, 30, 35, 40) to the higher category, matching its obesity flags (#323).
+- The healthcare template puts patients with a Charlson comorbidity score of 0 in the "low" cci_category instead of leaving it blank (#333).
 - The retail template puts customers who bought today or have zero lifetime value in the first recency and value segments instead of leaving them blank (#322).
 - The narrative performance summary reads the model's ROC AUC instead of always reporting 0.000 (#321).
 - DriftDetector ignores NaN predictions instead of reporting no drift with a nan p-value (#313).
