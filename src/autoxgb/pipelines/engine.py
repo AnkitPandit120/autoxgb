@@ -397,9 +397,16 @@ class PipelineEngine:
                             df[col] = df[col].astype("Float64")
                         df[col] = df[col].fillna(fill_value)
                     else:
-                        df[col] = df[col].fillna(
-                            df[col].mode()[0] if len(df[col].mode()) > 0 else "unknown"
-                        )
+                        values = df[col]
+                        modes = values.mode()
+                        if not modes.empty:
+                            df[col] = values.fillna(modes.iloc[0])
+                        elif isinstance(dtype, pd.CategoricalDtype):
+                            if "unknown" not in values.cat.categories:
+                                values = values.cat.add_categories(["unknown"])
+                            df[col] = values.fillna("unknown")
+                        elif pd.api.types.is_string_dtype(dtype):
+                            df[col] = values.fillna("unknown")
 
         # Remove duplicates
         if config.get("remove_duplicates", False):

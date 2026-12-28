@@ -74,6 +74,28 @@ def test_boolean_column_uses_mode(tmp_path):
     assert result.tolist() == [True, False, True, True]
 
 
+@pytest.mark.parametrize("dtype", ["boolean", "datetime64[ns]"])
+def test_preprocess_preserves_typed_columns_without_a_mode(tmp_path, dtype):
+    values = pd.Series([None, None], name="a", dtype=dtype)
+    pd.testing.assert_series_equal(preprocess(tmp_path, values), values)
+
+
+@pytest.mark.parametrize("categories", [[], ["unknown", "known"]])
+def test_preprocess_fills_empty_categorical_columns(tmp_path, categories):
+    values = pd.Series(pd.Categorical([None, None], categories=categories))
+    result = preprocess(tmp_path, values)
+    assert result.tolist() == ["unknown", "unknown"]
+    assert isinstance(result.dtype, pd.CategoricalDtype)
+    assert result.cat.categories.tolist() == (categories or ["unknown"])
+
+
+def test_preprocess_fills_empty_string_columns(tmp_path):
+    values = pd.Series([None, None], dtype="string")
+    result = preprocess(tmp_path, values)
+    assert result.tolist() == ["unknown", "unknown"]
+    assert result.dtype == values.dtype
+
+
 @pytest.mark.parametrize("values", [[1.0, None, 3.0], [1.0, 2.0, 3.0]])
 def test_unknown_missing_strategy_raises_even_without_gaps(tmp_path, values):
     with pytest.raises(ValueError, match="Unknown missing_strategy 'meen'"):
